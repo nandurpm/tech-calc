@@ -1,19 +1,22 @@
 # Tech Calc
 
-**Tech Calc** is a portable, browser-local engineering calculator platform. Calculator definitions drive their category, inputs, units, formula, validation, result, explanation, worked example, and assumptions consistently.
+**Tech Calc** is a portable, browser-local technical calculator workbench. A single calculator registry drives each calculator’s category, exact input units, formula, validation, result, explanation, worked example, and assumptions in both the CLI and local browser report.
 
-> **Unit and safety boundary:** Enter values only in the exact units shown beside each field. The platform does **not** perform hidden unit conversion. Simplified formulas are educational aids, not a substitute for approved design analysis, measurement, equipment limits, documentation, standards, or qualified review.
+> **Unit and safety boundary:** Enter values only in the exact units shown beside each field. Tech Calc does **not** perform hidden unit conversion. Its simplified formulas are educational aids, not a substitute for approved design analysis, measurement, equipment limits, documentation, standards, or qualified review.
 
-| Category | Included calculator |
-|---|---|
-| Electrical | Ohm’s law voltage |
-| Electronics | Resistor-divider output |
-| Power | Balanced three-phase real power |
-| Energy | kWh from stated power and runtime |
-| Motors | Synchronous speed |
-| Networking | Traditional IPv4 usable hosts |
-| Components | Capacitor reactance |
-| Unit conversion | Celsius to Fahrenheit |
+## Calculator coverage
+
+| Category | Included calculators | Important boundary |
+|---|---|---|
+| Electrical | Ohm’s-law voltage | DC or resistive AC magnitude relationship only. |
+| Electronics | Resistor-divider output | Ideal, unloaded divider. |
+| Power | Balanced three-phase real, apparent, and reactive power; line current from real power; three-phase voltage-drop estimate | Balanced sinusoidal approximations. Voltage-drop output is **not** a conductor-sizing or compliance decision. |
+| Harmonics | Entered-order current THD-I; RMS current with entered harmonics | Uses only 3rd, 5th, 7th, and 9th RMS components supplied by the user. It is not a full-spectrum measurement, power-quality compliance assessment, or instrument replacement. |
+| Energy | kWh from stated power and runtime | Constant-power assumption. |
+| Motors | Synchronous speed | Ideal rotating-field speed; slip excluded. |
+| Networking | Traditional IPv4 usable hosts | `/0` through `/30` traditional convention. |
+| Components | Capacitor reactance | Ideal sinusoidal steady-state model. |
+| Unit conversion | Celsius to Fahrenheit | Scale conversion only. |
 
 ## Local Linux and Windows use
 
@@ -22,11 +25,22 @@ Install **Node.js 22+** and pnpm. This is a portable local application, not a ho
 | Task | Linux / macOS shell | Windows PowerShell or Command Prompt |
 |---|---|---|
 | List calculators | `./run-local.sh list` | `run-local.cmd list` |
-| Run Ohm’s law example | `./run-local.sh calculate ohmsVoltage --current 2 --resistance 12` | `run-local.cmd calculate ohmsVoltage --current 2 --resistance 12` |
+| Run apparent-power example | `./run-local.sh calculate threePhaseApparentPower --lineVoltage 400 --lineCurrent 10` | `run-local.cmd calculate threePhaseApparentPower --lineVoltage 400 --lineCurrent 10` |
 | Generate the local browser workbench | `./run-local.sh demo --out reports/demo` | `run-local.cmd demo --out reports\demo` |
 | Serve locally | `./run-local.sh serve reports/demo --port=4077` | `run-local.cmd serve reports\demo --port=4077` |
 
-The preview server binds only to `127.0.0.1`. Favorites, recents, and history use browser `localStorage`; no calculation history is sent to a server.
+The preview server binds only to `127.0.0.1`; choose any available port by changing `--port`. The responsive browser workbench includes a persisted light/dark theme control, keyboard-reachable controls, explicit units, favorites, recents, local history, copy, and reset actions.
+
+## Local-first data and optional encrypted synchronization
+
+Favorites and the most recent 30 calculations stay in this browser’s `localStorage` by default. Tech Calc neither creates an account nor sends data automatically. The synchronization panel offers both of the following user-controlled paths.
+
+| Option | What happens | Privacy and setup boundary |
+|---|---|---|
+| **Encrypted package export/import** | The browser creates or reads a JSON package encrypted with AES-GCM. You may manually place the file in any cloud drive you choose. | A passphrase of at least 12 characters is required. The passphrase is not stored. Cloud-drive sharing, retention, and access controls remain your responsibility. |
+| **Explicit HTTPS endpoint push/pull** | The browser sends or retrieves the same encrypted package using a manually entered HTTPS endpoint. | The endpoint must support browser CORS plus `GET` and `PUT`; any token stays only in page memory. No endpoint, token, or passphrase is retained in `localStorage`. |
+
+Before an export, push, or pull, the user must tick the displayed confirmation box. The package contains only calculator favorites and up to 30 saved calculation records; it does not include application credentials. A wrong passphrase or an unsupported package is rejected. Use a unique passphrase and an endpoint you administer or trust. Tech Calc does not provide identity management, endpoint provisioning, account recovery, conflict resolution, or a guarantee that a third-party cloud endpoint is secure.
 
 ## Validation
 
@@ -37,7 +51,7 @@ pnpm check
 pnpm demo
 ```
 
-Tests cover every calculator’s formula and output unit, invalid values, category coverage, and the local workbench contract.
+The automated suite covers calculator categories, formulas, units, invalid input guardrails, advanced three-phase results, entered-harmonic THD/RMS calculations, and the local workbench’s theme/sync contract. `notes/visual-verification.md` records desktop, dark-theme, mobile, and consent-guardrail checks.
 
 ## License
 
