@@ -5,4 +5,4 @@
 - [x] Build a local browser platform with search, category filtering, favorites, recents, calculation history, copy, and reset controls.
 - [x] Ensure unit handling is explicit, formulas are tested, and calculation history remains browser-local.
 - [x] Add Linux/Windows launchers, configurable localhost hosting, documentation, and automated tests.
-- [ ] Validate the app, create a private GitHub repository, and push the completed project.
+- [x] Validate the app, create a private GitHub repository, and push the completed project.
