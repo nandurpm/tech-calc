@@ -56,3 +56,9 @@ The automated suite covers calculator categories, formulas, units, invalid input
 ## License
 
 MIT.
+
+## Live Render Demo
+
+A responsive, synthetic/demo report is available at [https://tech-calc.onrender.com](https://tech-calc.onrender.com). The hosted view is read-only and preserves the repository's documented local-first boundaries.
+
+<!-- render-live-url:https://tech-calc.onrender.com -->
