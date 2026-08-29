@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: calculators.mjs
+ * PURPOSE: Defines Tech Calc's calculator catalog, input validation, formulas, and formatted results.
+ * ============================================================
+ */
+
 const positive=(value,label,{min=0,allowZero=false,max=1e15}={})=>{const n=Number(value);if(!Number.isFinite(n)||n>max||n<(allowZero?0:Math.max(min,Number.EPSILON)))throw new Error(`${label} must be a finite ${allowZero?"non-negative":"positive"} number in the stated unit.`);return n};
 const bounded=(value,label,min,max,integer=false)=>{const n=Number(value);if(!Number.isFinite(n)||n<min||n>max||(integer&&!Number.isInteger(n)))throw new Error(`${label} must be ${integer?"an integer ":""}from ${min} to ${max}.`);return n};const fixed=n=>Number(n.toPrecision(10));
 const field=(key,label,unit,example,{min=0,max=1e15,step="any",integer=false}={})=>({key,label,unit,example,min,max,step,integer});

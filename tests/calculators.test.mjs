@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: calculators.test.mjs
+ * PURPOSE: Exercises Tech Calc's domain behavior, validation, persistence, reporting, and safety boundaries with the Node.js test runner.
+ * ============================================================
+ */
+
 import assert from "node:assert/strict";import test from "node:test";import { CALCULATORS,calculate,calculatorKeys } from "../src/calculators.mjs";import { reportHtml } from "../src/report.mjs";
 const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,`${actual} ≠ ${expected}`);
 test('defines every requested category with explicit configuration',()=>{assert.deepEqual(new Set(Object.values(CALCULATORS).map(item=>item.category)),new Set(['electrical','electronics','power','energy','motors','networking','components','unit conversion','harmonics']));for(const calculator of Object.values(CALCULATORS)){assert.ok(calculator.inputs.length);assert.ok(calculator.formula);assert.ok(calculator.assumptions);}});

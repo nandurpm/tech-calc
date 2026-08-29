@@ -1,4 +1,11 @@
 #!/usr/bin/env node
+/*
+ * ============================================================
+ * FILE: cli.mjs
+ * PURPOSE: Implements Tech Calc's command-line interface and coordinates validation, persistence, report generation, and local serving.
+ * ============================================================
+ */
+
 import { createReadStream,existsSync } from "node:fs";import { stat } from "node:fs/promises";import { createServer } from "node:http";import { basename,resolve } from "node:path";import { calculate,calculatorKeys } from "./calculators.mjs";import { writeReport } from "./report.mjs";
 const usage=`Tech Calc — local configuration-driven technical calculators\n\nUsage:\n  tech-calc list\n  tech-calc calculate <key> --input value [...]\n  tech-calc demo [--out reports/demo]\n  tech-calc serve <report-directory> [--port 4077]`;
 function args(items){const values=new Map(),positional=[];for(let i=0;i<items.length;i+=1){const item=items[i];if(!item.startsWith('--')){positional.push(item);continue}const[key,inline]=item.split('=',2);values.set(key,inline??items[++i])}return{values,positional}}const print=value=>process.stdout.write(`${JSON.stringify(value,null,2)}\n`);
