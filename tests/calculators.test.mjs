@@ -8,3 +8,26 @@ test('calculates entered harmonic RMS and THD values without claiming full-spect
 test('calculates networking, components, and unit conversion formulas',()=>{assert.equal(calculate('ipv4Hosts',{prefix:24}).result.value,254);close(calculate('capacitorReactance',{frequency:1000,capacitanceUf:1}).result.value,1/(2*Math.PI*.001));close(calculate('celsiusToFahrenheit',{celsius:25}).result.value,77);});
 test('rejects invalid values to prevent silent unit or range mistakes',()=>{assert.throws(()=>calculate('synchronousSpeed',{frequency:50,poles:3}),/even/);assert.throws(()=>calculate('threePhasePower',{lineVoltage:400,lineCurrent:1,powerFactor:1.2}),/0 to 1/);assert.throws(()=>calculate('ipv4Hosts',{prefix:31}),/0 to 30/);});
 test('renders a local search, favorites, recents, history, and copy/reset workbench',()=>{const html=reportHtml();assert.match(html,/Search calculators/);assert.match(html,/Favorites only/);assert.match(html,/Recent calculations/);assert.match(html,/Calculation history/);assert.match(html,/Copy result/);assert.match(html,/No hidden unit conversion/);assert.match(html,/theme-toggle/);assert.match(html,/Optional encrypted synchronization/);assert.match(html,/AES-GCM/);assert.match(html,/nothing is transferred automatically/i);assert.match(html,/tech-calc-encrypted-sync-v1/);assert.match(html,/Direct endpoint sync requires HTTPS/);});
+
+test('requires explicit numerical input even where zero is allowed',()=>{
+  for(const vin of ['', '  ', null, false, [], '0x10']) assert.throws(()=>calculate('divider',{vin,rTop:10000,rBottom:10000}),/explicit decimal/);
+  assert.equal(calculate('divider',{vin:'0',rTop:'1e4',rBottom:'10000'}).result.value,0);
+  assert.equal(calculate('celsiusToFahrenheit',{celsius:'-5'}).result.value,23);
+});
+test('shared browser helper rejects blank form input before calculation',async()=>{
+  const html=reportHtml();
+  assert.match(html,/function numericInput\(value,label=/);
+  assert.match(html,/numericInput\(input.value,input.name\)/);
+  const {Script}=await import('node:vm');
+  const script=html.match(/<script>\(function\(\)[\s\S]*?<\/script>/)[0].slice(8,-9);
+  assert.doesNotThrow(()=>new Script(script));
+});
+test('host does not discover reports and allows only exact workbench paths',async()=>{
+  const {isReportRoute}=await import('../src/report-route.mjs');
+  const {readFile}=await import('node:fs/promises');
+  assert.equal(isReportRoute('GET','/tech-calc.html'),true);
+  assert.equal(isReportRoute('GET','/private.json'),false);
+  assert.equal(isReportRoute('POST','/'),false);
+  const source=await readFile(new URL('../src/render.mjs',import.meta.url),'utf8');
+  assert.doesNotMatch(source,/readdir|readFile|createReadStream|findHtml/);
+});
