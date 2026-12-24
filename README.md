@@ -2,7 +2,7 @@
 
 **Tech Calc** is a portable, browser-local technical calculator workbench. A single calculator registry drives each calculator’s category, exact input units, formula, validation, result, explanation, worked example, and assumptions in both the CLI and local browser report.
 
-> **Unit and safety boundary:** Enter values only in the exact units shown beside each field. Tech Calc does **not** perform hidden unit conversion. Its simplified formulas are educational aids, not a substitute for approved design analysis, measurement, equipment limits, documentation, standards, or qualified review.
+> **Unit and safety boundary:** Enter explicit decimal numbers (scientific notation is permitted) only in the exact units shown beside each field. Blank input is not zero. Tech Calc does **not** perform hidden unit conversion. Its simplified formulas are educational aids, not a substitute for approved design analysis, measurement, equipment limits, documentation, standards, or qualified review.
 
 ## Calculator coverage
 
@@ -20,7 +20,7 @@
 
 ## Local Linux and Windows use
 
-Install **Node.js 22+** and pnpm. This is a portable local application, not a hosted service or native installer, and has no public website URL.
+Install **Node.js 22+** and pnpm. This is a portable local application, not a hosted service or native installer, with a separate hosted default workbench.
 
 | Task | Linux / macOS shell | Windows PowerShell or Command Prompt |
 |---|---|---|
@@ -59,7 +59,7 @@ MIT.
 
 ## Live Render Demo
 
-A responsive, synthetic/demo report is available at [https://tech-calc.onrender.com](https://tech-calc.onrender.com). The hosted view is read-only and preserves the repository's documented local-first boundaries.
+A responsive, synthetic/demo report is available at [https://tech-calc.onrender.com](https://tech-calc.onrender.com). The hosted view generates only the default workbench in memory without inspecting report directories. It preserves the repository's documented local-first boundaries.
 
 <!-- render-live-url:https://tech-calc.onrender.com -->
 
